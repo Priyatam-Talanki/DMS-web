@@ -1,5 +1,7 @@
 import type { Locale } from "./business";
 
+const BP = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export type MaterialType = "mild-steel" | "zinc-plated";
 
 export type CategorySlug =
@@ -56,7 +58,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       // [PROOFREAD: Hindi]
       hi: "निर्माण और मशीनरी के लिए फुल-थ्रेड और हाफ-थ्रेड हेक्सागोनल बोल्ट।"
     },
-    image: "/images/products/hex-bolts.jpg"
+    image: `${BP}/images/products/hex-bolts.jpg`
   },
   {
     slug: "nuts",
@@ -74,7 +76,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       // [PROOFREAD: Hindi]
       hi: "हेक्स नट, लॉक नट और फ्लैंज नट।"
     },
-    image: "/images/products/nuts.jpg"
+    image: `${BP}/images/products/nuts.jpg`
   },
   {
     slug: "washers",
@@ -92,7 +94,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       // [PROOFREAD: Hindi]
       hi: "लोड बांटने के लिए प्लेन और स्प्रिंग लॉक वॉशर।"
     },
-    image: "/images/products/washers.jpg"
+    image: `${BP}/images/products/washers.jpg`
   },
   {
     slug: "studs",
@@ -110,7 +112,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       // [PROOFREAD: Hindi]
       hi: "थ्रेडेड रॉड और डबल-एंडेड स्टड।"
     },
-    image: "/images/products/studs.jpg"
+    image: `${BP}/images/products/studs.jpg`
   },
   {
     slug: "screws",
@@ -128,7 +130,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       // [PROOFREAD: Hindi]
       hi: "मशीन स्क्रू, सेल्फ-टैपिंग स्क्रू और वुड स्क्रू।"
     },
-    image: "/images/products/screws.jpg"
+    image: `${BP}/images/products/screws.jpg`
   },
   {
     slug: "anchor-bolts",
@@ -146,7 +148,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       // [PROOFREAD: Hindi]
       hi: "कंक्रीट और चिनाई के लिए एक्सपेंशन एंकर बोल्ट।"
     },
-    image: "/images/products/anchor-bolts.jpg"
+    image: `${BP}/images/products/anchor-bolts.jpg`
   },
   {
     slug: "other-fasteners",
@@ -164,7 +166,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       // [PROOFREAD: Hindi]
       hi: "U-बोल्ट, कैरिज बोल्ट, आई बोल्ट, रिवेट और स्प्लिट पिन।"
     },
-    image: "/images/products/other-fasteners.jpg"
+    image: `${BP}/images/products/other-fasteners.jpg`
   }
 ];
 
@@ -203,7 +205,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "थोक बॉक्स / बोरी (10 kg, 25 kg, 50 kg)"
     },
-    image: "/images/products/hex-bolts.jpg"
+    image: `${BP}/images/products/hex-bolts.jpg`
   },
   {
     slug: "hex-bolts-half-thread",
@@ -239,7 +241,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "थोक कार्टन / 50 kg बोरी"
     },
-    image: "/images/products/hex-bolts.jpg"
+    image: `${BP}/images/products/hex-bolts.jpg`
   },
   {
     slug: "hex-and-nylock-nuts",
@@ -275,7 +277,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "होलसेल बॉक्स और थोक बोरी"
     },
-    image: "/images/products/nuts.jpg"
+    image: `${BP}/images/products/nuts.jpg`
   },
   {
     slug: "flat-and-spring-washers",
@@ -311,7 +313,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "1 kg, 5 kg, 25 kg पैक"
     },
-    image: "/images/products/washers.jpg"
+    image: `${BP}/images/products/washers.jpg`
   },
   {
     slug: "threaded-rods-and-studs",
@@ -347,7 +349,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "10 / 25 पीस के बंडल"
     },
-    image: "/images/products/studs.jpg"
+    image: `${BP}/images/products/studs.jpg`
   },
   {
     slug: "machine-and-self-tapping-screws",
@@ -383,7 +385,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "100 / 200 / 500 पीस बॉक्स"
     },
-    image: "/images/products/screws.jpg"
+    image: `${BP}/images/products/screws.jpg`
   },
   {
     slug: "expansion-anchor-bolts",
@@ -419,7 +421,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "25 / 50 पीस बॉक्स"
     },
-    image: "/images/products/anchor-bolts.jpg"
+    image: `${BP}/images/products/anchor-bolts.jpg`
   },
   {
     slug: "u-bolts-carriage-bolts-rivets",
@@ -455,7 +457,7 @@ export const PRODUCTS: ProductItem[] = [
       // [PROOFREAD: Hindi]
       hi: "होलसेल पैक / थोक ऑर्डर"
     },
-    image: "/images/products/other-fasteners.jpg"
+    image: `${BP}/images/products/other-fasteners.jpg`
   }
 ];
 

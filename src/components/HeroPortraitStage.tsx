@@ -7,13 +7,14 @@ import { isWelcomeCompleted, onWelcomeCompleted } from "@/lib/welcomeState";
 
 const TOTAL_FRAMES = 78;
 const FPS = 24;
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 // Module-level memory cache so returning to Index via navbar is 0ms instant
 const GLOBAL_FRAME_CACHE: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
 let HAS_PLAYED_ONCE = false;
 
 function frameUrl(index1Based: number): string {
-  return `/frames/f_${String(index1Based).padStart(3, "0")}.webp`;
+  return `${BASE_PATH}/frames/f_${String(index1Based).padStart(3, "0")}.webp`;
 }
 
 export default function HeroPortraitStage() {
