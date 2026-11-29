@@ -1,0 +1,16 @@
+/pc              /en/              301
+/pc/*            /en/:splat        301
+/mobile          /en/              301
+/mobile/*        /en/:splat        301
+/en/pc           /en/              301
+/en/pc/*         /en/:splat        301
+/en/mobile       /en/              301
+/en/mobile/*     /en/:splat        301
+/te/pc           /te/              301
+/te/pc/*         /te/:splat        301
+/te/mobile       /te/              301
+/te/mobile/*     /te/:splat        301
+/hi/pc           /hi/              301
+/hi/pc/*         /hi/:splat        301
+/hi/mobile       /hi/              301
+/hi/mobile/*     /hi/:splat        301

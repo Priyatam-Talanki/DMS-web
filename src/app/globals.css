@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy-950: #050e1d;
+  --color-navy-900: #0b1f3a;
+  --color-surface: #f5f7fa;
+  --color-border: #e2e8f0;
+  --color-accent: #e86a17;
+  --color-whatsapp: #128c4a;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: #0f172a;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.28;
+}
+
+/* Extra breathing room for Telugu & Devanagari ascenders/descenders */
+[lang="te"] body,
+[lang="te"] {
+  line-height: 1.75;
+}
+
+[lang="te"] h1,
+[lang="te"] h2,
+[lang="te"] h3 {
+  line-height: 1.45;
+}
+
+[lang="hi"] body,
+[lang="hi"] {
+  line-height: 1.7;
+}
+
+[lang="hi"] h1,
+[lang="hi"] h2,
+[lang="hi"] h3 {
+  line-height: 1.38;
+}
+
+/* Signature Forged CAD Stage Background */
+.forge-stage-bg {
+  background-color: #061224;
+  background-image:
+    radial-gradient(circle at 72% 42%, rgba(232, 106, 23, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Subtle Vernier Caliper Ruler Tick Pattern */
+.vernier-strip {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(100, 116, 139, 0.35) 0px,
+    rgba(100, 116, 139, 0.35) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  background-size: 40px 100%;
+}
+
+.vernier-strip-dark {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(203, 213, 225, 0.24) 0px,
+    rgba(203, 213, 225, 0.24) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+/* Sticky Precision Header */
+.precision-header {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+}
+
+@supports (backdrop-filter: blur(16px)) {
+  .precision-header {
+    background-color: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+}
+
+/* Metallic Specular Sheen for 3D Tilt Cards */
+.tilt-plate {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Scroll reveal with crisp mechanical easing */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Accessible high-visibility focus ring */
+:focus-visible {
+  outline: 3px solid #e86a17;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
+  .tilt-plate {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
