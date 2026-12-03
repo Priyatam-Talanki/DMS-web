@@ -46,7 +46,7 @@ export const BUSINESS_INFO: BusinessInfo = {
   formerName: "Sri Venkatakanaka Durga Iron & Hardware",
   establishedYear: 1970,
   renamedYear: 2017,
-  tagline: "Strong Fasteners. Trusted Since 1970.",
+  tagline: "Authorised Stockist. Trusted Since 1970.",
   city: "Vijayawada",
   state: "Andhra Pradesh",
   country: "India",
