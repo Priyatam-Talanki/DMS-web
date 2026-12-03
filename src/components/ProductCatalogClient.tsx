@@ -311,14 +311,14 @@ export default function ProductCatalogClient({ lang }: { lang: Locale }) {
         </div>
       </div>
 
-      {/* Mobile Filter Sheet */}
+      {/* Mobile Bottom-Sheet Filter Drawer (#7) */}
       {mobileFilterOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end" role="dialog" aria-modal="true">
           <div
-            className="fixed inset-0 bg-navy-950/65"
+            className="bottom-sheet-backdrop fixed inset-0 bg-navy-950/60 backdrop-blur-xs"
             onClick={() => setMobileFilterOpen(false)}
           />
-          <div className="fixed inset-x-0 bottom-0 max-h-[85vh] bg-white rounded-t-3xl p-5 overflow-y-auto space-y-5 shadow-2xl">
+          <div className="bottom-sheet-panel relative z-10 max-h-[85vh] bg-white rounded-t-3xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] overflow-y-auto space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-steel-200 pb-3">
               <h2 className="font-heading font-extrabold text-lg text-navy-950">
                 {t.filtersHeading}

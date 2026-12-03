@@ -1122,7 +1122,10 @@ export default function FastenerStudio3D({
       </div>
 
       {/* 3D PBR Metallic Viewport */}
-      <div ref={containerRef} className="relative w-full h-[460px] flex items-center justify-center">
+      <div
+        ref={containerRef}
+        className="relative w-full h-[300px] sm:h-[380px] lg:h-[430px] flex items-center justify-center"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(148,163,184,0.10)_0%,transparent_65%)]"
@@ -1147,13 +1150,13 @@ export default function FastenerStudio3D({
         )}
       </div>
 
-      {/* Minimal Smoked-Glass Controls */}
-      <div className="flex items-center justify-between gap-4 px-6 py-4 border-t border-white/[0.06] bg-[#080B11]">
+      {/* Minimal Smoked-Glass Controls with Tactile Spring-Press */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3.5 border-t border-white/[0.06] bg-[#080B11]">
         <div className="inline-flex p-1 rounded-full bg-white/[0.05] border border-white/[0.08]">
           <button
             type="button"
             onClick={() => setExploded(true)}
-            className={`h-9 px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition-all ${
+            className={`tactile-btn h-9 px-3.5 sm:px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 ${
               exploded ? "bg-white text-neutral-950" : "text-slate-400 hover:text-white"
             }`}
           >
@@ -1163,7 +1166,7 @@ export default function FastenerStudio3D({
           <button
             type="button"
             onClick={() => setExploded(false)}
-            className={`h-9 px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition-all ${
+            className={`tactile-btn h-9 px-3.5 sm:px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 ${
               !exploded ? "bg-white text-neutral-950" : "text-slate-400 hover:text-white"
             }`}
           >
@@ -1176,24 +1179,24 @@ export default function FastenerStudio3D({
           <button
             type="button"
             onClick={() => setFinish("zinc")}
-            className={`h-9 px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-2 transition-all ${
+            className={`tactile-btn h-9 px-3.5 sm:px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 ${
               finish === "zinc" ? "bg-slate-200 text-neutral-950" : "text-slate-400 hover:text-white"
             }`}
           >
             <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white to-slate-400 border border-slate-500" />
-            <span>Electro-Zinc</span>
+            <span>Zinc</span>
           </button>
           <button
             type="button"
             onClick={() => setFinish("oxide")}
-            className={`h-9 px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-2 transition-all ${
+            className={`tactile-btn h-9 px-3.5 sm:px-4 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 ${
               finish === "oxide"
                 ? "bg-neutral-800 text-white border border-white/20"
                 : "text-slate-400 hover:text-white"
             }`}
           >
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-900 border border-slate-500" />
-            <span>Black-Oxide 10.9</span>
+            <span>10.9 Oxide</span>
           </button>
         </div>
       </div>

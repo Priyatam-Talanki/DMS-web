@@ -30,7 +30,6 @@ h3 {
   line-height: 1.28;
 }
 
-/* Extra breathing room for Telugu & Devanagari ascenders/descenders */
 [lang="te"] body,
 [lang="te"] {
   line-height: 1.75;
@@ -53,63 +52,118 @@ h3 {
   line-height: 1.38;
 }
 
-/* Signature Forged CAD Stage Background */
+/* Signature Dark Industrial Hero Stage */
 .forge-stage-bg {
-  background-color: #061224;
+  background-color: #060d18;
   background-image:
-    radial-gradient(circle at 72% 42%, rgba(232, 106, 23, 0.16) 0%, transparent 48%),
-    radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
-    linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-}
-
-/* Subtle Vernier Caliper Ruler Tick Pattern */
-.vernier-strip {
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(100, 116, 139, 0.35) 0px,
-    rgba(100, 116, 139, 0.35) 1px,
-    transparent 1px,
-    transparent 8px
-  );
-  background-size: 40px 100%;
-}
-
-.vernier-strip-dark {
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(203, 213, 225, 0.24) 0px,
-    rgba(203, 213, 225, 0.24) 1px,
-    transparent 1px,
-    transparent 8px
-  );
+    radial-gradient(circle at 74% 44%, rgba(232, 106, 23, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
 /* Sticky Precision Header */
 .precision-header {
-  background-color: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.92);
 }
 
 @supports (backdrop-filter: blur(16px)) {
   .precision-header {
-    background-color: rgba(255, 255, 255, 0.86);
+    background-color: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(16px) saturate(160%);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
   }
 }
 
-/* Metallic Specular Sheen for 3D Tilt Cards */
-.tilt-plate {
-  transform-style: preserve-3d;
+/* =========================================================================
+   ANIMATION #3 — SPLIT-LINE CLIP-PATH TEXT RISE
+   ========================================================================= */
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+  padding-top: 0.08em;
+  padding-bottom: 0.14em;
+  margin-top: -0.08em;
+  margin-bottom: -0.14em;
+}
+
+.split-line-inner {
+  display: block;
+  transform: translate3d(0, 112%, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.52s ease-out;
+}
+
+.split-line-inner.is-risen {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* =========================================================================
+   ANIMATION #7 — TACTILE SPRING-PRESS + NATIVE BOTTOM-SHEET PHYSICS
+   Scoped hover for PC pointers only so mobile taps never get stuck!
+   ========================================================================= */
+.tactile-btn {
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.2s ease,
+    color 0.16s ease;
   will-change: transform;
 }
 
-/* Scroll reveal with crisp mechanical easing */
+.tactile-btn:active {
+  transform: scale(0.965) !important;
+  transition-duration: 0.08s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile-btn-lift:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+  .pc-card-hover:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 20px 44px -14px rgba(11, 31, 58, 0.16);
+  }
+}
+
+@keyframes bottomSheetSlideUp {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.bottom-sheet-panel {
+  animation: bottomSheetSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.bottom-sheet-backdrop {
+  animation: backdropFadeIn 0.24s ease-out forwards;
+}
+
+/* Clean Scroll Reveal */
 .reveal-up {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 20px, 0);
   transition:
     opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -120,7 +174,6 @@ h3 {
   transform: translate3d(0, 0, 0);
 }
 
-/* Accessible high-visibility focus ring */
 :focus-visible {
   outline: 3px solid #e86a17;
   outline-offset: 2px;
@@ -130,13 +183,15 @@ h3 {
   html {
     scroll-behavior: auto;
   }
-  .reveal-up {
-    opacity: 1;
-    transform: none;
+  .reveal-up,
+  .split-line-inner {
+    opacity: 1 !important;
+    transform: none !important;
     transition: none !important;
   }
-  .tilt-plate {
-    transform: none !important;
+  .bottom-sheet-panel,
+  .bottom-sheet-backdrop {
+    animation: none !important;
   }
   *,
   *::before,

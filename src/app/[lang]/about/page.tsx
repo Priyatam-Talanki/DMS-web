@@ -1,8 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import ScrollReveal from "@/components/ScrollReveal";
-import Tilt3DCard from "@/components/Tilt3DCard";
+import { ArrowRight, CheckCircle2, History, Phone } from "lucide-react";
+import OdometerCounter from "@/components/OdometerCounter";
+import SplitLineReveal from "@/components/SplitLineReveal";
+import StickyStackDeck from "@/components/StickyStackDeck";
+import TvsCertificateSection from "@/components/TvsCertificateSection";
 import { BUSINESS_INFO, isValidLocale, type Locale } from "@/data/business";
 import { TRANSLATIONS } from "@/data/translations";
 
@@ -19,12 +23,12 @@ export async function generateMetadata({
     title: t.aboutTitle,
     description: t.aboutSubtitle,
     alternates: {
-      canonical: `/${locale}/about`,
+      canonical: `/${locale}/about/`,
       languages: {
-        en: "/en/about",
-        te: "/te/about",
-        hi: "/hi/about",
-        "x-default": "/en/about"
+        en: "/en/about/",
+        te: "/te/about/",
+        hi: "/hi/about/",
+        "x-default": "/en/about/"
       }
     }
   };
@@ -43,59 +47,118 @@ export default async function AboutPage({
   const locale: Locale = lang;
   const t = TRANSLATIONS[locale];
 
-  const milestones = [
-    { year: "1970", title: t.aboutTimeline1Title, desc: t.aboutTimeline1Desc },
-    { year: "2017", title: t.aboutTimeline2Title, desc: t.aboutTimeline2Desc },
-    { year: "TODAY", title: t.aboutTimeline3Title, desc: t.aboutTimeline3Desc }
-  ];
-
   return (
-    <div className="bg-[#F5F4EF] pt-36 pb-28">
-      <div className="max-w-[1280px] mx-auto px-10 space-y-20">
-        <ScrollReveal className="max-w-3xl space-y-4">
-          <span className="text-xs font-extrabold uppercase tracking-[0.26em] text-accent-600 block">
-            EST. {BUSINESS_INFO.establishedYear} · {BUSINESS_INFO.city}
-          </span>
-          <h1 className="font-heading font-extrabold text-5xl/[1.2] text-neutral-950">
-            {t.aboutTitle}
-          </h1>
-          <p className="text-xl text-neutral-600 leading-relaxed">{t.aboutSubtitle}</p>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-3 gap-8">
-          {milestones.map((m, idx) => (
-            <ScrollReveal key={m.year} delayMs={idx * 70}>
-              <Tilt3DCard className="h-full p-9 rounded-[28px] bg-white border border-neutral-900/[0.08] shadow-sm space-y-4">
-                <span className="inline-block px-3.5 py-1 rounded-full bg-neutral-950 text-white font-mono text-xs font-extrabold">
-                  {m.year}
-                </span>
-                <h2 className="font-heading font-extrabold text-2xl/[1.28] text-neutral-950">
-                  {m.title}
-                </h2>
-                <p className="text-neutral-600 text-base leading-relaxed">{m.desc}</p>
-              </Tilt3DCard>
-            </ScrollReveal>
-          ))}
+    <div>
+      {/* Header Banner */}
+      <section className="forge-stage-bg text-white py-14 sm:py-20 border-b border-slate-800">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-500/15 border border-accent-500/40 text-amber-300 text-xs font-extrabold">
+            <History className="w-4 h-4 text-accent-400" />
+            <span>
+              EST. {BUSINESS_INFO.establishedYear} · {BUSINESS_INFO.city.toUpperCase()}
+            </span>
+          </div>
+          <SplitLineReveal
+            immediate
+            as="h1"
+            lines={[t.aboutTitle]}
+            className="font-heading font-extrabold text-3xl/[1.32] sm:text-5xl/[1.24] text-white"
+          />
+          <p className="text-slate-300 text-base sm:text-xl max-w-3xl">{t.aboutSubtitle}</p>
         </div>
+      </section>
 
-        <ScrollReveal className="rounded-[32px] bg-[#070B12] text-white p-14 grid grid-cols-12 gap-12 items-center">
-          <div className="col-span-7 space-y-5 text-lg text-slate-300 leading-relaxed">
-            <p className="text-white font-semibold">{t.aboutP1}</p>
-            <p>{t.aboutP2}</p>
-            <p>{t.aboutP3}</p>
+      {/* Story + Sticky Stacking Heritage Timeline (#2 + #6) */}
+      <section className="py-16 sm:py-22 bg-surface">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-6 bg-white rounded-3xl border border-steel-200 p-7 sm:p-10 shadow-plate space-y-5">
+            <div className="flex items-baseline gap-3 pb-4 border-b border-steel-200">
+              <OdometerCounter
+                value={1970}
+                className="font-heading font-extrabold text-4xl text-navy-950"
+              />
+              <span className="text-xs font-extrabold uppercase tracking-wider text-accent-600">
+                → PRESENT · {BUSINESS_INFO.city}
+              </span>
+            </div>
+
+            <p className="text-navy-950 font-semibold text-base sm:text-lg leading-relaxed">
+              {t.aboutP1}
+            </p>
+            <p className="text-steel-700 text-base sm:text-lg leading-relaxed">{t.aboutP2}</p>
+            <p className="text-steel-700 text-base sm:text-lg leading-relaxed">{t.aboutP3}</p>
+
+            <div className="pt-4 border-t border-steel-200">
+              <h2 className="font-heading font-extrabold text-lg text-navy-950 mb-3">
+                {t.aboutValuesTitle}
+              </h2>
+              <ul className="space-y-2.5">
+                {[t.aboutValue1, t.aboutValue2, t.aboutValue3].map((val, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-steel-700 font-semibold text-sm sm:text-base"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-accent-500 shrink-0 mt-0.5" />
+                    <span>{val}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="col-span-5 border-l border-white/10 pl-12 space-y-4">
-            <h3 className="font-heading font-extrabold text-xl text-accent-400">
-              {t.aboutValuesTitle}
-            </h3>
-            <ul className="space-y-3 text-slate-200 text-base">
-              <li>— {t.aboutValue1}</li>
-              <li>— {t.aboutValue2}</li>
-              <li>— {t.aboutValue3}</li>
-            </ul>
+
+          <div className="lg:col-span-6">
+            <StickyStackDeck
+              items={[
+                {
+                  badge: "1970",
+                  subtitle: "FOUNDATION",
+                  title: t.aboutTimeline1Title,
+                  description: t.aboutTimeline1Desc
+                },
+                {
+                  badge: "2017",
+                  subtitle: "DEDICATED FASTENERS",
+                  title: t.aboutTimeline2Title,
+                  description: t.aboutTimeline2Desc,
+                  dark: true
+                },
+                {
+                  badge: "TODAY",
+                  subtitle: "TVS AUTHORISED",
+                  title: t.aboutTimeline3Title,
+                  description: t.aboutTimeline3Desc
+                }
+              ]}
+            />
           </div>
-        </ScrollReveal>
-      </div>
+        </div>
+      </section>
+
+      <TvsCertificateSection lang={locale} />
+
+      <section className="py-14 bg-white border-t border-steel-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <h2 className="font-heading font-extrabold text-2xl text-navy-950 text-center sm:text-left">
+            {t.ctaBandTitle}
+          </h2>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={`/${locale}/products/`}
+              className="tactile-btn tactile-btn-lift min-h-[50px] px-6 py-3 rounded-2xl bg-accent-500 hover:bg-accent-600 text-white font-extrabold text-sm sm:text-base inline-flex items-center gap-2"
+            >
+              <span>{t.viewAllProducts}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={`tel:+91${BUSINESS_INFO.phones.primary}`}
+              className="tactile-btn tactile-btn-lift min-h-[50px] px-5 py-3 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm sm:text-base inline-flex items-center gap-2"
+            >
+              <Phone className="w-4 h-4 text-accent-400" />
+              <span>{BUSINESS_INFO.phones.primary}</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

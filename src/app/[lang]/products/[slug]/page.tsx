@@ -112,7 +112,7 @@ export default async function ProductDetailPage({
   };
 
   return (
-    <section className="pt-32 pb-24 bg-[#F5F4EF]">
+    <section className="py-10 sm:py-14 bg-surface">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}

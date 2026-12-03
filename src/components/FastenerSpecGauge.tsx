@@ -93,9 +93,9 @@ export default function FastenerSpecGauge({ lang }: { lang: Locale }) {
                     key={item.size}
                     type="button"
                     onClick={() => setSelectedSizeIdx(idx)}
-                    className={`min-h-[48px] rounded-xl font-heading font-extrabold text-sm sm:text-base transition-all border ${
+                    className={`tactile-btn min-h-[48px] rounded-xl font-heading font-extrabold text-sm sm:text-base border ${
                       active
-                        ? "bg-accent-500 text-white border-accent-400 shadow-lg scale-[1.03]"
+                        ? "bg-accent-500 text-white border-accent-400 shadow-lg"
                         : "bg-navy-900 text-slate-200 border-slate-700 hover:border-slate-500"
                     }`}
                   >
@@ -118,7 +118,7 @@ export default function FastenerSpecGauge({ lang }: { lang: Locale }) {
                     key={g.id}
                     type="button"
                     onClick={() => setSelectedGrade(g.id)}
-                    className={`min-h-[54px] px-4 py-2.5 rounded-xl border text-left transition-all flex items-center justify-between ${
+                    className={`tactile-btn min-h-[54px] px-4 py-2.5 rounded-xl border text-left flex items-center justify-between ${
                       active
                         ? "bg-white text-navy-950 border-white shadow-md"
                         : "bg-navy-900 text-slate-200 border-slate-700 hover:border-slate-500"
@@ -182,8 +182,8 @@ export default function FastenerSpecGauge({ lang }: { lang: Locale }) {
             </p>
 
             <Link
-              href={`/${lang}/products`}
-              className="min-h-[48px] px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-extrabold text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+              href={`/${lang}/products/`}
+              className="tactile-btn tactile-btn-lift min-h-[48px] px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-extrabold text-sm inline-flex items-center justify-center gap-2 shrink-0"
             >
               <span>{t.heroPrimaryCta}</span>
               <ArrowRight className="w-4 h-4" />

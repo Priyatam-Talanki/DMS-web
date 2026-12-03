@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import MagneticCursor from "@/components/MagneticCursor";
+import MobileBottomDock from "@/components/MobileBottomDock";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import WelcomeCurtain from "@/components/WelcomeCurtain";
 import { BUSINESS_INFO, isValidLocale, SUPPORTED_LOCALES, type Locale } from "@/data/business";
 import { TRANSLATIONS } from "@/data/translations";
 
@@ -24,12 +23,12 @@ export async function generateMetadata({
     title: `${t.brandName} | ${t.tvsBadge}`,
     description: t.heroLead,
     alternates: {
-      canonical: `/${locale}`,
+      canonical: `/${locale}/`,
       languages: {
-        en: "/en",
-        te: "/te",
-        hi: "/hi",
-        "x-default": "/en"
+        en: "/en/",
+        te: "/te/",
+        hi: "/hi/",
+        "x-default": "/en/"
       }
     },
     openGraph: {
@@ -55,12 +54,10 @@ export default async function LocaleLayout({
   const t = TRANSLATIONS[lang];
 
   return (
-    <div id="top" lang={lang} className="min-h-screen flex flex-col bg-[#07090E] text-white">
-      <WelcomeCurtain />
-      <MagneticCursor />
+    <div id="top" lang={lang} className="min-h-screen flex flex-col bg-surface text-slate-900">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-neutral-950 focus:text-white focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-accent-500 focus:text-white focus:font-bold"
       >
         {t.skipToContent}
       </a>
@@ -69,6 +66,7 @@ export default async function LocaleLayout({
         {children}
       </main>
       <SiteFooter lang={lang} />
+      <MobileBottomDock lang={lang} />
     </div>
   );
 }
